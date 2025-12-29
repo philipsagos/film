@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Filmklubben – ratings</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header__row">
+      <div>
+        <h1>Filmklubben</h1>
+        <p class="muted largeHeader">Filtrér, sortér og tilføj nye film.</p>
+      </div>
+      <div class="header__actions">
+        <button id="btnLogin" class="btn primary">Log ind</button>
+        <button id="btnLogout" class="btn" style="display:none;">Log ud</button>
+        <span id="loginStatus" class="muted" style="font-size:12px;"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="mainLayout">
+    <aside class="sidebar">
+      <div class="sidebar__header">
+        <h3>🔍 Filtre</h3>
+        <button id="btnCloseSidebar" class="btn icon" style="display:none;" aria-label="Luk">✕</button>
+      </div>
+
+      <!-- Genre/category management moved into the add/edit modal -->
+
+      <div class="filterSection">
+        <label for="filterSearch">Søg efter titel</label>
+        <input id="filterSearch" type="search" placeholder="Søg..." />
+      </div>
+
+      <div class="filterSection">
+        <label for="filterGenre">Genre</label>
+        <select id="filterGenre">
+          <option value="">Alle</option>
+        </select>
+      </div>
+
+      <div class="filterSection">
+        <label>Score område</label>
+        <div class="filterRange">
+          <input id="filterMinScore" type="number" min="0" max="100" placeholder="Min" />
+          <span>-</span>
+          <input id="filterMaxScore" type="number" min="0" max="100" placeholder="Max" />
+        </div>
+      </div>
+
+      <div class="filterSection">
+        <label for="filterCriteria">Filter efter kriterium</label>
+        <select id="filterCriteria">
+          <option value="">Alle</option>
+        </select>
+      </div>
+
+      <div class="filterSection">
+        <label for="filterCritScore">Kriterium minimum score</label>
+        <input id="filterCritScore" type="number" min="0" max="100" placeholder="0" />
+      </div>
+
+      <div class="filterSection">
+        <label for="filterDateFrom">Set fra dato</label>
+        <input id="filterDateFrom" type="date" />
+      </div>
+
+      <div class="filterSection">
+        <label for="filterDateTo">Set til dato</label>
+        <input id="filterDateTo" type="date" />
+      </div>
+
+      <div class="filterActions">
+        <button id="btnResetFilters" class="btn">Nulstil filtre</button>
+      </div>
+    </aside>
+
+    <div class="wrap mainStack">
+      <section class="topMovies" id="topMoviesSection">
+        <div class="topMovies__inner">
+          <div class="topMovies__titleHeader">
+            <h2>Bedst Ratede Film</h2>
+            <div>
+              <button id="btnAddTop" class="btn primary topAddBtn">+ Tilføj film</button>
+            </div>
+          </div>
+          <div class="topMovies__carousel" id="topMoviesCarousel"></div>
+        </div>
+      </section>
+
+      <section class="content">
+        <section class="controls card">
+          <div>
+            <label for="q">Søg</label>
+            <input id="q" type="search" placeholder="Søg i titel…" />
+          </div>
+
+          <div>
+            <label for="genre">Genre</label>
+            <select id="genre">
+              <option value="">Alle</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="minScore">Min. score</label>
+            <input id="minScore" type="number" min="0" max="100" step="1" placeholder="0" />
+          </div>
+
+          <div>
+            <label for="sort">Sortér</label>
+            <select id="sort">
+              <option value="overall_desc">Score (høj → lav)</option>
+              <option value="overall_asc">Score (lav → høj)</option>
+              <option value="title_asc">Titel (A → Å)</option>
+              <option value="title_desc">Titel (Å → A)</option>
+              <option value="newest">Senest tilføjet</option>
+              <option value="oldest">Ældst</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="list card">
+          <div class="list__top">
+            <h2>Film</h2>
+            <div class="muted" id="count"></div>
+          </div>
+
+          <div class="tableWrap">
+            <table class="table" aria-label="Film oversigt">
+              <thead>
+                <tr>
+                  <th>Titel</th>
+                  <th>Genre</th>
+                  <th class="num">Score</th>
+                  <th>Noter</th>
+                  <th class="actions"></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <!-- Login Modal -->
+  <dialog id="loginModal" class="modal">
+    <form method="dialog" id="loginForm" class="modal__form">
+      <div class="modal__head">
+        <h3>Log ind</h3>
+        <button class="btn icon" value="cancel" aria-label="Luk">✕</button>
+      </div>
+      <div>
+        <label for="loginPassword">Adgangskode</label>
+        <input id="loginPassword" name="password" type="password" placeholder="Indtast adgangskode" autofocus />
+      </div>
+      <div class="modal__foot">
+        <div class="spacer"></div>
+        <button class="btn primary" value="login">Log ind</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Film Modal -->
+  <dialog id="modal" class="modal">
+    <form method="dialog" id="filmForm" class="modal__form">
+      <div class="modal__head">
+        <h3 id="modalTitle">Tilføj film</h3>
+        <button class="btn icon" value="cancel" aria-label="Luk">✕</button>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <label for="title">Titel</label>
+          <input id="title" name="title" required placeholder="Fx The Matrix" />
+        </div>
+
+        <div>
+          <label for="genrePick">Genre</label>
+          <select id="genrePick" name="genrePick" required></select>
+        </div>
+
+        <div>
+          <label for="seenDate">Dato set</label>
+          <input id="seenDate" name="seenDate" type="date" />
+        </div>
+
+        <div>
+          <label for="imageFile">Upload billede</label>
+          <input id="imageFile" name="imageFile" type="file" accept="image/*" />
+        </div>
+
+        <div id="imagePreview" class="imagePreview" aria-hidden="true"></div>
+      </div>
+
+      <div id="criteriaArea" class="criteria"></div>
+
+      <div class="criteriaManage">
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <input id="newCriterion" placeholder="Ny kategori" style="flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,.04);background:rgba(255,255,255,.02);color:var(--text)" />
+          <button id="btnAddCriterion" class="btn">Tilføj kriterium</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="notes">Noter</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Valgfrit…"></textarea>
+      </div>
+
+      <div class="modal__foot">
+        <div class="pill">Overall: <strong id="overallPreview">–</strong></div>
+        <div class="spacer"></div>
+      
+        <button id="btnDelete" class="btn danger" type="button">Slet</button>
+        <button class="btn primary" value="save">Gem</button>
+      </div>
+
+      <input type="hidden" id="filmId" />
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

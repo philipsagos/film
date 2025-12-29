@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "criteriaByGenre": {
+    "Action": [
+      "Badguy",
+      "Monolog / Dialog",
+      "Suit up montage",
+      "Helt",
+      "Action",
+      "Suspense",
+      "Sex appeal / Kærlighed"
+    ],
+    "Krimi": [
+      "Badguy",
+      "Monolog",
+      "Hvor kriminelt er det?",
+      "Helt",
+      "Plot twist",
+      "Kærlighed"
+    ],
+    "Komedie": [
+      "Modstander (badguy)",
+      "Præmis",
+      "Soundtrack",
+      "Akavethed",
+      "Oneliners",
+      "Idioti",
+      "Sexynessss",
+      "Sprøde outfits"
+    ],
+    "Kærlighed": [
+      "Love interest",
+      "Sexynessss",
+      "Udfordringen",
+      "Dialog",
+      "Outfit",
+      "Bitch / badguy"
+    ],
+    "Gyser": [
+      "Badguy",
+      "Jumpscares",
+      "Præmis",
+      "Uhyggeligshedsfaktor",
+      "Medlidenhedsfaktor"
+    ],
+    "Børnefilm": [
+      "Skurk",
+      "Dialog",
+      "Humor",
+      "Soundtrack",
+      "Kærlighed",
+      "Budskab"
+    ],
+    "Science Fiction": [
+      "Badguy",
+      "Præmis",
+      "Vilde våben",
+      "Overnaturlighed",
+      "Kærlighed",
+      "Oneliners"
+    ],
+    "Sport": [
+      "Blod, sved & tårer (sport)",
+      "Kærlighed",
+      "Motivational speech (monolog)",
+      "Blod, sved & tårer (personlig udivkling)",
+      "Træningsmontage",
+      "Hvor fede er sportscenerne?"
+    ],
+    "Thriller": [
+      "Badguy",
+      "Monolog / dialoig",
+      "Præmis",
+      "Spænding",
+      "Kærlighed",
+      "Uforudsigelighed"
+    ],
+    "Drama": [
+      "Personlig udvikling",
+      "Realisme",
+      "Monolog / dialog",
+      "Badguy",
+      "Tåre potientale",
+      "Kærlighed"
+    ]
+  },
+  "films": [
+    {
+      "id": "seed-15",
+      "title": "#9 \"42\"",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 88.67
+    },
+    {
+      "id": "seed-18",
+      "title": "#4 Shawshank Redemption",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 86.67
+    },
+    {
+      "id": "seed-21",
+      "title": "SHREK",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 84.8
+    },
+    {
+      "id": "seed-22",
+      "title": "Green Book",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 84.16
+    },
+    {
+      "id": "seed-23",
+      "title": "#7 Team America feat. kat",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 76.75
+    },
+    {
+      "id": "seed-24",
+      "title": "#10 Limetless",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 73.17
+    },
+    {
+      "id": "seed-25",
+      "title": "#6 Star Trek 2009",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 73.0
+    },
+    {
+      "id": "seed-26",
+      "title": "#8 Zombieland",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 72.0
+    },
+    {
+      "id": "seed-27",
+      "title": "#2 No country for old men #1 Pigen med nålen",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 71.83
+    },
+    {
+      "id": "seed-28",
+      "title": "#11 Shooter",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 71.43
+    },
+    {
+      "id": "seed-29",
+      "title": "#5 Children of Men Feat. Breilev, Lotte & Porno",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 67.86
+    },
+    {
+      "id": "seed-30",
+      "title": "Role Models",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 66.75
+    },
+    {
+      "id": "seed-31",
+      "title": "A battle after another",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 65.33
+    },
+    {
+      "id": "seed-32",
+      "title": "#3 Law abiding citizen",
+      "genre": "Ukendt",
+      "seenDate": null,
+      "ratings": {},
+      "notes": "",
+      "overall": 64.0
+    }
+  ]
+}
